@@ -19,13 +19,16 @@ solved exactly and only the two nuisance parameters are gridded. Everything is
 reported leave-one-season-out: the coefficient is fit on eleven seasons and scored
 on the twelfth, never on itself.
 """
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths as PATHS
 import json
 import numpy as np
 import pandas as pd
 
 LINES = 'data/odds/history.parquet'
-WEEKLY = '/home/claude/cfbd/weekly.parquet'
-SDV = '/home/claude/sportsdataverse/cfbfastr-data'
+WEEKLY = PATHS.CFBD_WEEKLY
+SDV = PATHS.SDV
 OUT = 'fits/implied_fit.json'
 
 

@@ -1,4 +1,4 @@
-# cbbproj v2: Zack's CBB League
+# cbbproj v2: fantasy college basketball projections
 
 Weekly workflow:
 

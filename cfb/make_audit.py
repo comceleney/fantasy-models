@@ -111,7 +111,7 @@ def build(rep, tr, sim=None):
     sim_tiles = ''
     sim_block = ''
     if sim:
-        s = sim['cibis']
+        s = sim['ten_team']
         sim_tiles = (f'<div class="tile m"><span class="n">{s["model_wins_pct"]:.0f}%</span>'
                      f'<span class="k">Of disagreed lineup calls the model got right</span></div>')
         rows = ''.join(
@@ -119,8 +119,8 @@ def build(rep, tr, sim=None):
             f'<td class="best">{d["model_wins_pct"]:.1f}%</td>'
             f'<td>+{d["mean_gain"]:.2f}</td><td>&plusmn;{d["gain_ci95"]:.2f}</td>'
             f'<td>{d["iterations"]:,}</td></tr>'
-            for nm, d in [('Ten-team, no PPR', sim['cibis']),
-                          ('Eight-team, full PPR, superflex', sim['delve'])])
+            for nm, d in [('Ten-team, no PPR', sim['ten_team']),
+                          ('Eight-team, full PPR, superflex', sim['eight_team'])])
         sim_block = f'''
   <h2>The test that needs no bar at all</h2>
   <p>Draw a random roster from the week&rsquo;s player pool. Set the best legal lineup
@@ -142,7 +142,7 @@ def build(rep, tr, sim=None):
   </div>
 
   <p>Both intervals clear zero by a wide margin. Across a thirteen-week season that is
-  roughly {13*sim['cibis']['mean_gain']:.0f} to {13*sim['delve']['mean_gain']:.0f} points,
+  roughly {13*sim['ten_team']['mean_gain']:.0f} to {13*sim['eight_team']['mean_gain']:.0f} points,
   about one extra win in a league where the median matchup is decided by 24.</p>
 '''
 

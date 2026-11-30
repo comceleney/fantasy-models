@@ -1,4 +1,4 @@
-"""Delve Hockey team talent ranking.
+"""League team talent ranking.
 
 Builds each manager's best legal lineup from the model's per-82 projections,
 then runs a full round robin: every team against every other team in all 11
@@ -9,6 +9,8 @@ import pandas as pd, numpy as np, json, re, sys, difflib, pickle, os
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # python3 -I drops it
 import paths as PATHS
+import json as _json
+L = _json.load(open(str(PATHS.LEAGUE)))   # local league file, not committed
 sys.path.insert(0, str(PATHS.ROOT))
 import dynasty_model as DM
 
@@ -20,7 +22,7 @@ NG = 2
 
 P = pd.read_pickle(PATHS.OUT_D+'proj_skaters.pkl')
 Q = pd.read_pickle(PATHS.OUT_D+'proj_goalies.pkl')
-Pn, Qn = DM.score_format(P.copy(), Q.copy(), 'delve', teams=10)
+Pn, Qn = DM.score_format(P.copy(), Q.copy(), 'h2h_daily', teams=10)
 
 def devowel(s):
     s = re.sub(r'[^a-z]', '', str(s).lower())
@@ -140,17 +142,7 @@ pickle.dump({'M': M, 'C': C, 'RK': RK, 'unm': unmatched, 'pool': pool},
 # its own projected per-day rate gives the lineup-days it has really deployed,
 # separately for skaters and for goalies. It is a persistent manager behaviour,
 # not luck, and it correlates +0.77 with transaction count.
-ACTUAL = {
- "Shortside Shpinky": dict(TOI=13666+26/60, SV=1340),
- "Dirty Eddy":        dict(TOI=13201+14/60, SV=1356),
- "Your Mom's Aho":    dict(TOI=11656+11/60, SV=1281),
- "Going in Drai":     dict(TOI=13390+50/60, SV=1182),
- "mceleney":          dict(TOI=12409+25/60, SV=1428),
- "Lumi the Dog":      dict(TOI=12108+14/60, SV=1294),
- "Liam's Loud Team":  dict(TOI=10891+33/60, SV=1156),
- "HOCKEY SCOTT":      dict(TOI= 9581+11/60, SV= 958),
- "Josh's Finest Team":dict(TOI=10020+41/60, SV= 688),
- "Upper Decky":       dict(TOI= 9794+32/60, SV= 541)}
+ACTUAL = L['exposure_totals']   # per-team season TOI and saves, from nhl/league.json
 skd = {t: ACTUAL[t]['TOI']/C.loc[t,'TOI'] for t in R}
 god = {t: ACTUAL[t]['SV'] /C.loc[t,'SV']  for t in R}
 sk_m = np.mean(list(skd.values())); go_m = np.mean(list(god.values()))

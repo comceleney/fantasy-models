@@ -5,7 +5,7 @@ import paths as PATHS
 D=PATHS.DATA_D
 R=json.load(open(str(PATHS.ROSTERS)))['R']
 pool=pickle.load(open(str(PATHS.POWERRANK),'rb'))['pool']
-d=pd.read_csv(PATHS.OUT_D+'dynasty_delve.csv')
+d=pd.read_csv(PATHS.OUT_D+'dynasty_h2h_daily.csv')
 dp=pd.read_csv(PATHS.OUT_D+'dynasty_points.csv')
 s=pd.read_csv(D+'skaters.csv',low_memory=False)
 A=s[s.situation=='all'].set_index('playerId'); F5=s[s.situation=='5on5'].set_index('playerId')
@@ -27,7 +27,7 @@ def _bypid(f):
     f = f[f.pid.notna()].copy(); f['pid'] = f.pid.astype(int)
     return f.drop_duplicates('pid').set_index('pid')
 V, VP = _bypid(d), _bypid(dp)
-mine=R['mceleney']
+mine=R[json.load(open(str(PATHS.LEAGUE)))['me']]
 rows=[]
 for q in mine:
     p=pid_of(q)

@@ -4,12 +4,15 @@ c is the effect size on a fully-observed defense rating, m is the prior weight i
 player-games that shrinks a thin rating toward neutral. Fit by leave-one-season-out
 so the reported gain is out of sample.
 """
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths as PATHS
 import pandas as pd, numpy as np, json
 
-d = pd.read_parquet('/home/claude/cfbd/weekly.parquet')
+d = pd.read_parquet(PATHS.CFBD_WEEKLY)
 raw = []
 for s in range(2014, 2027):
-    p = f'/home/claude/sportsdataverse/cfbfastr-data/player_stats/parquet/player_stats_{s}.parquet'
+    p = f'{PATHS.SDV}/player_stats/parquet/player_stats_{s}.parquet'
     raw.append(pd.read_parquet(p, columns=['game_id','season','week','team','opponent'])
                  .drop_duplicates())
 sched = pd.concat(raw, ignore_index=True).drop_duplicates()
@@ -81,5 +84,5 @@ print('  ALL      n=%6d   none %.4f   pooled %.4f   per-pos %.4f'
 print('  variance explained vs no opponent term: pooled %+.2f%%  per-pos %+.2f%%'
       % (100*(1-tot1/tot0), 100*(1-totp/tot0)))
 
-json.dump(fits, open('/home/claude/matchup_fit.json','w'), indent=1)
-print('\nwrote /home/claude/matchup_fit.json')
+json.dump(fits, open(os.path.join(PATHS.FITS, 'matchup_fit.json'), 'w'), indent=1)
+print('\nwrote fits/matchup_fit.json')

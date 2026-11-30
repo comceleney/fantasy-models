@@ -25,7 +25,7 @@ import urllib.request
 
 import pandas as pd
 
-sys.path.insert(0, '/home/claude/build')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cfbproj.config import SCORING, SACK_YARDS
 
 OUT = 'data/cfbd_player_games.parquet'

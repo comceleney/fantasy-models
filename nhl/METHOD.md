@@ -89,7 +89,7 @@ position. Two different pools do two different jobs, and merging them is a mista
 z-score baseline is everyone rostered, while replacement level is the last startable player
 at that position. Pool multipliers are 1.45 for skaters and 2.05 for goalies.
 
-Positional baselines come from the actual starting requirement. Delve starts 3C/3LW/3RW/6D/
+Positional baselines come from the actual starting requirement. The league starts 3C/3LW/3RW/6D/
 6UTIL/2G, and an earlier version had 5 defence slots rather than 6, which made replacement
 level on defence 14 players too shallow and undervalued every defenceman in the league.
 

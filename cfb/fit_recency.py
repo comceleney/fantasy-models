@@ -14,10 +14,13 @@ should use. Volume, not fantasy points, because volume is what the model project
 
 Run on carries and on targets separately, since the answer need not be the same.
 """
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths as PATHS
 import os, json
 import numpy as np, pandas as pd
 
-SDV = '/home/claude/sportsdataverse/cfbfastr-data'
+SDV = PATHS.SDV
 SEASONS = range(2014, 2026)
 MIN_PRIOR = 3
 

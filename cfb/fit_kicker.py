@@ -18,9 +18,12 @@ team beat simply using the kicker's own average? If it does not, there is no kic
 model and the honest thing is to say so.
 """
 import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths as PATHS
+import os, sys
 import numpy as np, pandas as pd
 
-SDV = '/home/claude/sportsdataverse/cfbfastr-data'
+SDV = PATHS.SDV
 SEASONS = range(2014, 2026)
 COLS = ['game_id', 'season', 'week', 'team', 'team_score',
         'field_goal_attempt_player', 'field_goal_made_player', 'field_goal_made_stat']

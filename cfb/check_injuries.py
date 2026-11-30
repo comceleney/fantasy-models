@@ -22,7 +22,8 @@ import sys
 
 import pandas as pd
 
-sys.path.insert(0, '/home/claude/build')
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run as R
 
 

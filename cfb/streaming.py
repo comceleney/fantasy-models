@@ -10,11 +10,14 @@ computed, so these carry the same accuracy record as the board itself.
 The kicker is a fitted model, from fit_kicker.py. The defense is not, and is labelled
 as a rule of thumb rather than dressed up as one.
 """
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths as PATHS
 import sys, json, re, os
 import numpy as np, pandas as pd
 from cfbproj import config, model, data, odds
 
-SDV = '/home/claude/sportsdataverse/cfbfastr-data'
+SDV = PATHS.SDV
 import run as R
 import build_board_data as B          # reuses finished(), so both agree on who played
 

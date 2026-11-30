@@ -11,11 +11,14 @@ way the rest of the model defines it: total/2 - spread/2, median across books so
 stale book cannot move it. A negative spread is the favourite, which is why it is
 subtracted.
 """
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths as PATHS
 import os
 import numpy as np
 import pandas as pd
 
-SDV = '/home/claude/sportsdataverse/cfbfastr-data'
+SDV = PATHS.SDV
 OUT = 'data/odds/history.parquet'
 SEASONS = range(2014, 2026)
 

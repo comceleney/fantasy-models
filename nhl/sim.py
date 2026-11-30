@@ -1,4 +1,4 @@
-"""Delve Hockey playoff and title odds.
+"""League playoff and title odds.
 
 Monte Carlo on the real 2026-27 game logs rather than on assumed
 distributions. For each simulated matchup a team draws a Poisson number of
@@ -16,6 +16,8 @@ import pandas as pd, numpy as np, json, pickle, re, difflib, sys
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # python3 -I drops it
 import paths as PATHS
+import json as _json
+L = _json.load(open(str(PATHS.LEAGUE)))   # local league file, not committed
 
 RNG = np.random.default_rng(20261109)
 NSIM = int(sys.argv[1]) if len(sys.argv) > 1 else 20000
@@ -110,17 +112,7 @@ for t in sorted(TEAMS, key=lambda x:-RATE[x][0]):
 # preserved, so this redistributes production between clubs rather than
 # inventing any, and a ratio is clipped to [0.6, 1.6] so one noisy category
 # cannot send a team somewhere the data will not support.
-OBS = {
- "Shortside Shpinky": [188,343,177,1491,804,516,1616,13666+26/60, 30,1340,.8963],
- "Dirty Eddy":        [183,331,178,1339,703,487,1029,13201+14/60, 24,1356,.8874],
- "Your Mom's Aho":    [159,262,121,1285,734,514,1650,11656+11/60, 28,1281,.9092],
- "Going in Drai":     [197,316,149,1411,521,520,1586,13390+50/60, 28,1182,.9009],
- "mceleney":          [171,255,124,1349,717,424,1906,12409+25/60, 32,1428,.8897],
- "Lumi the Dog":      [151,249,131,1289,668,475,1216,12108+14/60, 21,1294,.8924],
- "Liam's Loud Team":  [143,224,106,1220,708,500, 672,10891+33/60, 28,1156,.9045],
- "HOCKEY SCOTT":      [132,234,112,1120,436,437,1197, 9581+11/60, 25, 958,.9081],
- "Josh's Finest Team":[126,252,130,1093,566,427,1420,10020+41/60, 10, 688,.8809],
- "Upper Decky":       [143,288,152,1034,417,421, 615, 9794+32/60,  5, 541,.8493]}
+OBS = L['season_totals']   # per-team season totals, in CATS order, from nhl/league.json
 OBS = pd.DataFrame(OBS, index=CATS).T
 PROJ = pickle.load(open(str(PATHS.POWERRANK),'rb'))['C2'][CATS]   # exposure-adjusted
 ADJ = {}
@@ -134,7 +126,7 @@ for t in TEAMS:
             r.append(float(ms/os_) if os_ > 0 else 1.0)
     # The clip guards against one noisy category throwing a team somewhere the
     # data cannot support. At [0.6, 1.6] it bound on exactly one of 110 cells,
-    # Upper Decky's wins at 1.96, which silently capped the team the model most
+    # one team's wins at 1.96, which silently capped the team the model most
     # disagrees with. Widened so it stops binding; it is a guard, not a prior.
     ADJ[t] = np.clip(np.array(r), 0.5, 2.1)
 print('\nprojection-vs-production multipliers (1.00 = the model agrees with results):')
@@ -213,7 +205,7 @@ pd.set_option('display.width',240)
 print(f'\n=== {NSIM:,} simulations, {REMAIN} matchups left ===')
 print(out.to_string(index=False))
 PATHS.ensure_dirs()
-out.to_csv(PATHS.OUT_D + 'Delve-Playoff-Odds.csv', index=False)
+out.to_csv(PATHS.OUT_D + 'Playoff-Odds.csv', index=False)
 
 # ---- validation: single-matchup head-to-head probabilities ----------------
 print('\n=== P(row beats column) in a single matchup, 3000 draws each ===')

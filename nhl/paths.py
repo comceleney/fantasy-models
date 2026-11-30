@@ -25,6 +25,7 @@ GAMELOGS = ROOT / 'gamelogs'
 OUT      = ROOT / 'out'
 
 ROSTERS     = ROOT / 'rosters.json'
+LEAGUE      = ROOT / 'league.json'   # team names and standings; local only, see league.example.json
 POWERRANK   = ROOT / 'NEWPR.pkl'
 ROSTER_EVAL = ROOT / 'roster_eval.pkl'
 

@@ -1,5 +1,5 @@
 """
-Forward projections for Zack's CBB League.
+Forward projections for a 12-team Fantrax college basketball league.
 
 python3 -I run.py <cbb_data dir> <fantrax players.csv> <out dir> [as_of YYYY-MM-DD]
 

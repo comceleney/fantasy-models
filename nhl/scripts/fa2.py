@@ -1,4 +1,4 @@
-"""Top free agents in Delve, derived from the current pool rather than a
+"""Top free agents in the league, derived from the current pool rather than a
 hardcoded list. Prints skaters and goalies separately with advanced context.
 
 Ownership comes from pool.owner (playerId-keyed), never from a name join:
@@ -12,7 +12,7 @@ import paths as PATHS
 D = PATHS.DATA_D
 pool = pickle.load(open(str(PATHS.POWERRANK), 'rb'))['pool']
 owned_pid = set(pool.loc[pool.owner.notna(), 'pid'].astype(int))
-d = pd.read_csv(PATHS.OUT_D+'dynasty_delve.csv')
+d = pd.read_csv(PATHS.OUT_D+'dynasty_h2h_daily.csv')
 # model name -> playerId, so ownership is still decided on pid. Both frames are
 # the model's own output, so their spellings agree; only roster names differ.
 d['pid'] = d.name.map(dict(zip(pool.name, pool.pid)))

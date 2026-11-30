@@ -14,11 +14,14 @@ Three properties of the source worth knowing:
   * the targeted receiver is named on about a fifth of incompletions and on no
     completions, so targets are not usable and receptions stand in for them.
 """
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths as PATHS
 import sys
 import numpy as np
 import pandas as pd
 
-SDV = '/home/claude/sportsdataverse/cfbfastr-data'
+SDV = PATHS.SDV
 OUT = 'data/archive/player_games.parquet'
 SEASONS = range(2014, 2027)
 SKILL = {'QB': 'QB', 'RB': 'RB', 'FB': 'RB', 'WR': 'WR', 'TE': 'TE'}

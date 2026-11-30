@@ -1,0 +1,45 @@
+{
+ "me": "Team A",
+ "opponent": "Team B",
+ "teams": [
+  "Team A",
+  "Team B",
+  "..."
+ ],
+ "season_totals": {
+  "Team A": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "exposure_totals": {
+  "Team A": {
+   "TOI": 0,
+   "SV": 0
+  }
+ },
+ "standings_snapshot": {
+  "Team A": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ }
+}

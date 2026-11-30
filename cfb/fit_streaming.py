@@ -51,21 +51,10 @@ import csv, json, os, sys
 import numpy as np
 import pandas as pd
 
-SRC = '/mnt/user-data/attachments/81299251-55ab-5646-94b8-ae790f44e5b7'
-SNAPS = {
-    'DST': ['54127335-Fantrax-Players-Cibis_CFB_League_11.csv',
-            '8bcdfa1f-Fantrax-Players-Cibis_CFB_League_1.csv',
-            '86eecc5d-Fantrax-Players-Cibis_CFB_League_21.csv',
-            'fceea37b-Fantrax-Players-Cibis_CFB_League_4.csv',
-            'daedf43a-Fantrax-Players-Cibis_CFB_League_7.csv',
-            '3065b9ff-Fantrax-Players-Cibis_CFB_League_25.csv'],
-    'K': ['ff7ebf6e-Fantrax-Players-Cibis_CFB_League_12.csv',
-          '9532d875-Fantrax-Players-Cibis_CFB_League.csv',
-          'd816ee19-Fantrax-Players-Cibis_CFB_League_20.csv',
-          'd26b107d-Fantrax-Players-Cibis_CFB_League_3.csv',
-          '83f0639d-Fantrax-Players-Cibis_CFB_League_6.csv',
-          '6e2b7c50-Fantrax-Players-Cibis_CFB_League_24.csv'],
-}
+# Early-season exports from before the weekly naming convention, if you kept them:
+# data/fantrax/early/defense/*.csv and data/fantrax/early/kickers/*.csv. Optional;
+# the fit runs on the weekly exports alone when these folders are absent.
+EARLY = {'DST': 'data/fantrax/early/defense', 'K': 'data/fantrax/early/kickers'}
 import glob as _gg, re as _re
 def _newest(p):
     return max(_gg.glob(p), key=lambda f: int(_re.search(r'wk(\d+)', f).group(1)))
@@ -114,8 +103,9 @@ def load(path):
 def per_game(kind):
     """Difference consecutive snapshots into one row per individual game played."""
     snaps = []
-    for f in SNAPS[kind]:
-        d = load(f'{SRC}/{f}')
+    import glob as _e
+    for f in sorted(_e.glob(os.path.join(EARLY[kind], '*.csv'))):
+        d = load(f)
         snaps.append(d[d['Prim Pos'] == kind].copy())
     # every weekly export kept in data/fantrax, newest included, so each new week
     # adds its games to the fit without editing this file

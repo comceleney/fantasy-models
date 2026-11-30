@@ -187,7 +187,7 @@ FORMATS = {
    'skater': {'G':1.0,'A':1.0,'PPP':1.0,'SOG':1.0,'HIT':1.0,'BLK':1.0},
    'goalie': {'W':1.0,'GAA':1.0,'SVP':1.0},
    'goalie_scale':0.45, 'starters':{'F':9,'D':4,'G':2}},
- 'delve': {                # Delve Hockey: 10 teams, H2H most cats, daily lineups.
+ 'h2h_daily': {            # 10 teams, H2H most cats, daily lineups.
                            # 23 starters: 3C/3LW/3RW/6D/6UTIL/2G, 9 bench, 5 IR.
                            # The six D slots matter: at five, replacement level
                            # on defence was set 14 players too shallow and every
@@ -207,7 +207,7 @@ FORMATS = {
 # category by 40 assists pays exactly what winning it by one pays. In roto and
 # points leagues surplus is real standings points, so there is no cap.
 SURPLUS_CAP = {'points': None, 'points_peripherals': None,
-               'categories_standard': None, 'categories_deep': 2.0, 'delve': 2.0}
+               'categories_standard': None, 'categories_deep': 2.0, 'h2h_daily': 2.0}
 
 # Horizon settings. The same model, three readers.
 # The published ranking is present value only: what a player is worth this

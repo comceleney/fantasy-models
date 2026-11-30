@@ -16,11 +16,14 @@ ambiguous within a single season.
 
 Writes data/odds/history.parquet with one row per team-game.
 """
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths as PATHS
 import os
 import numpy as np
 import pandas as pd
 
-SDV = '/home/claude/sportsdataverse/cfbfastr-data'
+SDV = PATHS.SDV
 LINES = f'{SDV}/betting/parquet/cfb_line_odds.parquet'
 SEASONS = range(2014, 2026)
 OUT = 'data/odds/history.parquet'

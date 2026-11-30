@@ -1,6 +1,6 @@
 # cfb: college fantasy football projections
 
-Weekly player projections for the Cibis CFB League on Fantrax: 10 teams, non-PPR, 2QB / 2RB / 3WR / 1TE / 1 flex / K / DST. This folder holds the model behind the Substack board.
+Weekly player projections for a Fantrax college fantasy football league: 10 teams, non-PPR, 2QB / 2RB / 3WR / 1TE / 1 flex / K / DST. This folder holds the model behind the Substack board.
 
 The model projects a player from his opportunity (carries, targets and pass attempts per game), shrinks his efficiency toward position averages, and scales the result by what the betting market expects from his team that week. It then reports a projection with an 80% range. Every weekly forecast is sealed with a SHA-256 hash before kickoff and graded afterward, so accuracy claims come from the log rather than from memory.
 
@@ -73,7 +73,7 @@ Then run, for week `W`:
   - `build_team_tables.py`
   - `lookahead_week.py`
   - `lookahead_dst.py`
-- **Research and one-off scripts:** the other `fit_*`, `build_*` and `check_*` files. Some of them read archive data from fixed local paths (cfbfastR and CFBD weekly parquet files) that are not in this repo.
+- **Research and one-off scripts:** the other `fit_*`, `build_*` and `check_*` files. Some of them read a multi-season archive (cfbfastR player stats and a CFBD weekly parquet) that is not in this repo. Set `CFB_ARCHIVE` to its folder or put it in `cfb/archive/`; `paths.py` has the layout.
 
 ## Known issues for the off-season
 

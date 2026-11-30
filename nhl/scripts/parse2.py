@@ -3,8 +3,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import paths as PATHS
 lines=[l.strip() for l in open(sys.argv[1],encoding='utf-8',errors='replace').read().replace('\r','\n').split('\n')]
-TEAMS=["Your Mom's Aho","Shortside Shpinky","Dirty Eddy","Lumi the Dog","Going in Drai",
-       "Liam's Loud Team","mceleney","Josh's Finest Team","HOCKEY SCOTT","Upper Decky"]
+TEAMS=json.load(open(str(PATHS.LEAGUE)))['teams']   # team names as they appear on the ESPN page
 TSET=set(TEAMS)
 R={t:[] for t in TEAMS}; REC={}
 cur=None

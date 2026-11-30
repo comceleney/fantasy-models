@@ -1,5 +1,5 @@
 """
-cbbproj v2: game-level fantasy projections for Zack's CBB League.
+cbbproj v2: game-level fantasy college basketball projections.
 
 Per player-game:
   FP = sum_s w_s * E[s]

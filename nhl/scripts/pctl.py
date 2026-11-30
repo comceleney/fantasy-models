@@ -3,7 +3,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import paths as PATHS
 T=pd.read_pickle(str(PATHS.ROSTER_EVAL))
-d=pd.read_csv(PATHS.OUT_D+'dynasty_delve.csv')
+d=pd.read_csv(PATHS.OUT_D+'dynasty_h2h_daily.csv')
 s=pd.read_csv(PATHS.DATA_D+'skaters.csv',low_memory=False)
 A=s[s.situation=='all']; F5=s[s.situation=='5on5']
 PP=s[s.situation=='5on4'].set_index('playerId'); PK=s[s.situation=='4on5'].set_index('playerId')

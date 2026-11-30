@@ -5,10 +5,13 @@ Built once, then every experiment in this directory is a cheap operation on it. 
 discipline is in this file: a column ending _b is a sum over the player's games
 strictly before this one in the same season, and nothing else may be used to predict.
 """
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import paths as PATHS
 import numpy as np
 import pandas as pd
 
-SDV = '/home/claude/sportsdataverse/cfbfastr-data'
+SDV = PATHS.SDV
 STATS = ['pass_att', 'pass_yd', 'pass_td', 'ints', 'sacks', 'rush_att', 'rush_yd',
          'rush_td', 'rec', 'rec_yd', 'rec_td', 'FP']
 VOL = ['pass_att', 'rush_att', 'rec']

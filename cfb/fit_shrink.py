@@ -13,9 +13,12 @@ Receiving rates are fit per RECEPTION, not per target. This source does not reco
 targets usably: target_player_id is populated on a fifth of incompletions and never on
 completions.
 """
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths as PATHS
 import pandas as pd, numpy as np, json
 
-d = pd.read_parquet('/home/claude/cfbd/weekly.parquet')
+d = pd.read_parquet(PATHS.CFBD_WEEKLY)
 sz = d.groupby(['pid','season']).agg(pa=('pass_att','sum'), ra=('rush_att','sum'),
                                      rc=('rec','sum'))
 d = d.join(pd.Series(np.where(sz.pa >= 20, 'QB',
@@ -86,5 +89,5 @@ for name, num, den, kind in RATES:
                                   n_param=float(bb if kind == 'td' else bb/vol),
                                   rmse_fitted=rm['chosen'], rmse_live=rm['live'])
 
-json.dump(out, open('/home/claude/shrink_fit.json','w'), indent=1)
-print('\nwrote /home/claude/shrink_fit.json')
+json.dump(out, open(os.path.join(PATHS.FITS, 'shrink_fit.json'), 'w'), indent=1)
+print('\nwrote fits/shrink_fit.json')

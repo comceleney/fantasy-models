@@ -14,7 +14,9 @@ import pandas as pd, numpy as np
 from cfbproj import config, data, model, benchmark, history, forecast_log as FL
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
-LEAGUE = config.CIBIS
+# v1 workflow, kept for the record. It expects a league dict (scoring, lineup,
+# params) that v2 replaced with config.SCORING and config.PARAMS; use publish_v2.py.
+LEAGUE = getattr(config, 'LEAGUE', None)
 CAL_PATH = 'calibration.json'
 
 def snapshots():

@@ -1,6 +1,6 @@
 # Fantasy and scouting models
 
-- `cbb-fantasy/`: fantasy college basketball projections for Zack's CBB League (Fantrax). Game-level model with opponent, pace, venue, blowout-minutes and availability adjustments; walk-forward backtest in `BACKTEST.md`.
+- `cbb-fantasy/`: fantasy college basketball projections for a 12-team Fantrax points league. Game-level model with opponent, pace, venue, blowout-minutes and availability adjustments; walk-forward backtest in `BACKTEST.md`.
 - `cbb-portal/`: transfer portal evaluation model (box impact + level translation), no fantasy scoring. Method and validation in `METHOD.md`.
 - `cfb/`: college fantasy football projections (Fantrax, non-PPR superflex). Sealed weekly forecasts in `cfb/forecasts/`; setup and weekly run in `cfb/README.md`. Needs `CFBD_API_KEY` and `ODDS_API_KEY` set as environment variables.
 - `nhl/`: NHL dynasty value model built on MoneyPuck data. Method and validation in `nhl/METHOD.md`.
@@ -17,4 +17,4 @@
     python3 -I dynasty_model.py     # projections and per-format value -> out/
     python3 -I make_xlsx.py         # rankings workbook
 
-Full sequence, data staging and the Delve reporting scripts in `nhl/README.md`.
+Full sequence, data staging and the league reporting scripts in `nhl/README.md`.

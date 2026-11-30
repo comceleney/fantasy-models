@@ -17,11 +17,12 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, '/home/claude/build')
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cfbproj import data as D, model as M
 
-PUBLISHED = ('/mnt/user-data/attachments/81299251-55ab-5646-94b8-ae790f44e5b7/'
-             '6b277f3d-datawrapper_week10_thisweek.csv')
+# the published week-10 Datawrapper export to compare against
+PUBLISHED = sys.argv[1] if len(sys.argv) > 1 else 'data/datawrapper_week10_thisweek.csv'
 
 
 def main():

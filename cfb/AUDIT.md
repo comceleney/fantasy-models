@@ -1,7 +1,7 @@
 # Audit of the projection model
 
 10 to 11 November 2026. Every number below is reproducible from `audit/` against the
-cfbfastR archive in `/home/claude/sportsdataverse/cfbfastr-data`.
+cfbfastR archive (see `paths.py` for where it is expected).
 
 ## Verdict
 

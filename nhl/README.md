@@ -1,7 +1,7 @@
 # NHL dynasty value model
 
 Category-league dynasty valuation for NHL skaters and goalies, built on MoneyPuck
-shot-level and season data. Tuned for Delve Hockey (10-team ESPN H2H most-categories,
+shot-level and season data. Tuned for a (10-team ESPN H2H most-categories,
 11 categories, 32-man rosters, 30 keepers), with four other formats scored alongside it.
 
 Method, calibration and the honest validation numbers are in [METHOD.md](METHOD.md).
@@ -13,7 +13,7 @@ Method, calibration and the honest validation numbers are in [METHOD.md](METHOD.
       paths.py           where everything reads and writes (override with NHL_ROOT)
       sources.py         finds the MoneyPuck bulk downloads by name
       make_xlsx.py       the rankings workbook
-      pr_new.py          Delve team power ranking (talent and exposure-adjusted)
+      pr_new.py          League team power ranking (talent and exposure-adjusted)
       sim.py             playoff, bye, finals and title odds
       scripts/           data staging and reporting, see below
       data/              inputs; only the fitted constants and hand-kept ages are committed
@@ -45,12 +45,12 @@ logs go in `gamelogs/`.
 `hist2.py` must run after `hist.py`, because both write `skaters_history.pkl` and only
 the second one carries the 5on5/5on4/4on5 splits.
 
-## Delve reporting
+## League reporting
 
     python3 -I scripts/parse2.py rosters.txt   # ESPN "League Rosters" page, pasted to a file
     python3 -I scripts/cv.py                   # measured per-category week-to-week CVs
     python3 -I pr_new.py                       # team ranking -> NEWPR.pkl
-    python3 -I sim.py                          # out/Delve-Playoff-Odds.csv
+    python3 -I sim.py                          # out/Playoff-Odds.csv
 
     python3 -I scripts/roster_eval.py          # one team, player by player
     python3 -I scripts/pctl.py                 # positional percentiles
@@ -59,12 +59,13 @@ the second one carries the 5on5/5on4/4on5 splits.
     python3 -I scripts/upd.py                  # standings-to-model diff
     python3 -I scripts/day.py                  # single-day box score against projection
 
-`pr_new.py` and `sim.py` carry the league's actual category totals and records inline, so
-they need editing each week. Everything else reads the data files.
+Team names, your own team, and the league's actual category totals live in `league.json`,
+which is kept out of the repo. Copy `league.example.json` to `league.json` and fill it in;
+`season_totals`, `exposure_totals` and `standings_snapshot` need updating each week.
 
 ## Output
 
-`out/dynasty_delve.csv` and its four siblings rank every modelled player by value, which is
+`out/dynasty_h2h_daily.csv` and its four siblings rank every modelled player by value, which is
 worth in that format's categories measured against replacement level at his own position.
 A points-format rank is carried alongside, because the two formats disagree sharply about
 peripheral players; the gap is the useful column.

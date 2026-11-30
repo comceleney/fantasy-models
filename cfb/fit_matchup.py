@@ -2,15 +2,18 @@
 
 Everything is computed strictly from games played BEFORE the game being predicted,
 so the fit is an out-of-sample statement about what was knowable at kickoff.
-Writes the coefficients to /home/claude/matchup_fit.json for the live model.
+Writes the coefficients to fits/matchup_fit.json for the live model.
 """
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths as PATHS
 import pandas as pd, numpy as np, json
 
-d = pd.read_parquet('/home/claude/cfbd/weekly.parquet')
+d = pd.read_parquet(PATHS.CFBD_WEEKLY)
 
 raw = []
 for s in range(2014, 2027):
-    p = f'/home/claude/sportsdataverse/cfbfastr-data/player_stats/parquet/player_stats_{s}.parquet'
+    p = f'{PATHS.SDV}/player_stats/parquet/player_stats_{s}.parquet'
     raw.append(pd.read_parquet(p, columns=['game_id','season','week','team','opponent'])
                  .drop_duplicates())
 sched = pd.concat(raw, ignore_index=True).drop_duplicates()
@@ -86,5 +89,5 @@ for t, x in s2.groupby('tier'):
     print('  tier %d  E mean %5.2f   dFP/dR %+.4f' % (t, x.E.mean(), b[2]))
 
 json.dump({k: {kk: float(vv) for kk, vv in v.items()} for k, v in fits.items()},
-          open('/home/claude/matchup_fit.json','w'), indent=1)
-print('\nwrote /home/claude/matchup_fit.json')
+          open(os.path.join(PATHS.FITS, 'matchup_fit.json'), 'w'), indent=1)
+print('\nwrote fits/matchup_fit.json')

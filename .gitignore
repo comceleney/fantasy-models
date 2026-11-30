@@ -18,3 +18,4 @@ nhl/raw/
 nhl/out/
 nhl/rosters.json
 nhl/*.txt
+nhl/league.json

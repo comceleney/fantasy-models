@@ -6,12 +6,15 @@ multiplicative coefficient c within buckets of prior player-games; if the true
 effect is constant, the fitted c traces out the reliability curve n/(n+m), and m
 is the prior weight the live model should use.
 """
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths as PATHS
 import pandas as pd, numpy as np
 
-d = pd.read_parquet('/home/claude/cfbd/weekly.parquet')
+d = pd.read_parquet(PATHS.CFBD_WEEKLY)
 raw = []
 for s in range(2014, 2027):
-    p = f'/home/claude/sportsdataverse/cfbfastr-data/player_stats/parquet/player_stats_{s}.parquet'
+    p = f'{PATHS.SDV}/player_stats/parquet/player_stats_{s}.parquet'
     raw.append(pd.read_parquet(p, columns=['game_id','season','week','team','opponent'])
                  .drop_duplicates())
 sched = pd.concat(raw, ignore_index=True).drop_duplicates()

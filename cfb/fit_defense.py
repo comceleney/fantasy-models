@@ -30,13 +30,18 @@ same exchange rate, so that a defense fattened on bad offenses is marked back do
 
 Writes fits/defense.json.
 """
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths as PATHS
 import os, json, sys
 import numpy as np, pandas as pd
 
-SDV = '/home/claude/sportsdataverse/cfbfastr-data'
+SDV = PATHS.SDV
 SEASONS = range(2014, 2026)
-U = '/root/.claude/uploads/81299251-55ab-5646-94b8-ae790f44e5b7/'
-D_CSV = U + '8bcdfa1f-Fantrax-Players-Cibis_CFB_League_1.csv'
+# Any season-to-date Fantrax DST export works here; default to the newest weekly one.
+import glob as _g
+_dst = sorted(_g.glob('data/fantrax/defense-wk*.csv'))
+D_CSV = sys.argv[1] if len(sys.argv) > 1 else (_dst[-1] if _dst else 'data/fantrax/defense.csv')
 
 
 def points_allowed(season):
