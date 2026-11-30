@@ -1,0 +1,16 @@
+# inputs and outputs are rebuilt each week, never committed
+data/
+board_week*
+datawrapper_*
+lookahead_*
+grades_week*
+streaming.json
+board_data.json
+validation.csv
+*.pdf
+*.png
+# the sealed forecast log is the one CSV that belongs in the repo (hashes in the .json headers)
+!forecasts/*.csv
+# keys live outside the tree and are passed as environment variables
+*.env
+.secrets/

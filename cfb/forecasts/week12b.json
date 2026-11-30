@@ -1,0 +1,20 @@
+{
+ "season": 2026,
+ "week": 12,
+ "variant": "b",
+ "note": "Wednesday 18 Nov re-run: fresh Odds API lines, same model and injuries",
+ "published_utc": "2026-11-18T15:51:35.689560Z",
+ "rows": 4793,
+ "sha256": "8bd77e74d0a70e68b12d65e33f852fc631291b432affa3705f20adc7bead2365",
+ "csv": "week12b.csv",
+ "inputs": {
+  "snapshot": "through-wk11.csv",
+  "recent_window_from": "through-wk8.csv",
+  "odds_pull": "wk12_2026-11-18.json",
+  "teams_with_line": 126,
+  "params": "fits/model_v2.json",
+  "params_fit_through": 2025
+ },
+ "rebuilt_model": true,
+ "model": "v2: fits/model_v2.json, fitted on 2015-2025 only"
+}

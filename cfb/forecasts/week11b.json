@@ -1,0 +1,20 @@
+{
+ "season": 2026,
+ "week": 11,
+ "variant": "b",
+ "note": "full-season defence ratings restored from CFBD; supersedes week11",
+ "published_utc": "2026-11-09T17:05:03.815481Z",
+ "rows": 4683,
+ "sha256": "c3bda63270bd081855aee991dfe132320ed8a37b09d84185c49c75eda36914df",
+ "csv": "week11b.csv",
+ "inputs": {
+  "snapshot": "through-wk10.csv",
+  "odds_pull": "wk11_2026-11-09.json",
+  "games_on_slate": 64,
+  "defence": "fits/defense_ratings_2026.parquet",
+  "defence_player_games": 12391,
+  "cfbd_weeks": "1-10"
+ },
+ "rebuilt_model": true,
+ "rebuild_note": "Model rebuilt 2026-11-09 after the container loss. Reproduces the surviving week-10 board at r=0.88, mean absolute error 1.98 points. Volume matches almost exactly; the opponent adjustment is weaker and the per-position levels are fitted to that board rather than measured. Not identical to the model that produced weeks 2-10."
+}

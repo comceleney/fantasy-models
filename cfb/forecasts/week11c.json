@@ -1,0 +1,19 @@
+{
+ "season": 2026,
+ "week": 11,
+ "variant": "c",
+ "note": "SHADOW forecast from the revised model (v2). Not the published board. Built only from the Monday 2026-11-09 snapshot and odds pull and from parameters fitted on 2015-2025, but sealed Wednesday 2026-11-11 after Tuesday's three MAC games (WestMI, Akr, Kent, BGSU, Ohio, MiaOH) had been played; grade with and without those six teams.",
+ "published_utc": "2026-11-11T14:43:58.445936Z",
+ "rows": 4683,
+ "sha256": "1a5d6f2baee7f516745e2da7a8dc435434d2ac5f066e1e876f99a98e2a9f32b5",
+ "csv": "week11c.csv",
+ "inputs": {
+  "snapshot": "through-wk10.csv",
+  "odds_pull": "wk11_2026-11-09.json",
+  "teams_with_line": 131,
+  "params": "fits/model_v2.json",
+  "params_fit_through": 2025
+ },
+ "rebuilt_model": true,
+ "model": "v2: fits/model_v2.json, fitted on 2015-2025 only"
+}
