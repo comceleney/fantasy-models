@@ -283,3 +283,22 @@ threshold tried and the rule touches nobody else. Week 12 flags 51 players.
 week12b (Wednesday lines) 6.80 / 8.52 / 0.561 / +1.15. Wednesday re-run was no better: dMSE +0.28 [-0.31, +0.91].
 80% band covered 71.5% (14.2% below, 14.2% above): two weeks running under 80% (76.5, 71.5), so the bands look narrow.
 Role-change flags (34 with proj > 8): projected 12.0, scored 14.7. One week, but the same direction as the backtest.
+
+## 30 November: week 13 graded, sealed-season summary
+
+Weeks 11 to 13, every sealed v2 forecast, 780 player-games:
+
+| Model | MAE | RMSE | corr |
+|---|---|---|---|
+| Season FP/G | 7.06 | 8.77 | 0.50 |
+| v2 | 6.53 | 8.33 | 0.54 |
+
+Squared error 9.8% lower than season FP/G, dMSE interval [-11.6, -3.6], clear of zero.
+v2 beat the baseline in all three weeks and at every position. Calibration by projection
+quintile lands within about 1.5 points in every group.
+
+Weak spots carried into the off-season: 80% bands covered 73.8% (13.5% below, 12.7% above),
+so they need widening rather than shifting. The top 30 were under-projected (22.1 projected,
+23.5 actual), and WRs by 1.3 points a game. Bias by position (proj - actual): QB +0.1,
+RB -0.3, WR -1.3, TE -0.7. Weeks 1 to 10 of the sealed record were lost, so the sealed
+sample is three weeks.
