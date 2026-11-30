@@ -7,3 +7,14 @@ out*/
 # never commit keys
 .env
 *.key
+
+# nhl: data pulls, game logs, raw history downloads and model output
+nhl/data/*
+!nhl/data/curves_fitted.json
+!nhl/data/week_cv.json
+!nhl/data/manual_ages.csv
+nhl/gamelogs/
+nhl/raw/
+nhl/out/
+nhl/rosters.json
+nhl/*.txt
