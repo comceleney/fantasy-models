@@ -1,0 +1,9 @@
+# data pulls, model caches and outputs (rebuild with the pull scripts)
+cbb_data/
+hist/
+out*/
+*.pkl
+*.csv
+# never commit keys
+.env
+*.key
