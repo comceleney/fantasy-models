@@ -1,0 +1,27 @@
+import sys; sys.path.insert(0, 'audit')
+import numpy as np, pandas as pd, json
+from lib import *
+import fit_v2 as F
+P = json.load(open('fits/model_v2.json'))
+raw = load(); g = F.features(raw, pd.DataFrame(P['league'])); g['b_fpg'] = g.fpg
+pop = population(g); pop = pop[(pop.season <= 2025)].copy()
+pop = F.apply(pop.drop(columns=[c for c in pop.columns if c.startswith('L_')]), P)
+m = pop[pop.x_m.notna() & (pop.season >= 2020)].copy()
+m['r'] = m.FP / m.p2.clip(lower=1)
+print('where does the tail come from?  actual/p2 against the fitted multiplier')
+m['mb'] = pd.cut(m['mult'], [0, .8, .9, .97, 1.03, 1.1, 1.2, 1.3, 9])
+t = m.groupby('mb', observed=True).agg(n=('FP', 'size'), mult=('mult', 'mean'), p2=('p2', 'mean'), actual=('FP', 'mean'))
+t['ratio'] = t.actual / t.p2; print(t.round(3).to_string())
+print('\nby the market term alone (implied vs own scoring):')
+m['xb'] = pd.cut(m.x_m, [-9, -.4, -.25, -.1, 0, .1, .25, .4, .6, 9])
+t = m.groupby('xb', observed=True).agg(n=('FP', 'size'), x=('x_m', 'mean'), p2=('p2', 'mean'), actual=('FP', 'mean'), spread=('spread', 'mean'))
+t['ratio'] = t.actual / t.p2; print(t.round(3).to_string())
+print('\nby point spread (negative = favourite), holding nothing else:')
+m['sb'] = pd.cut(m.spread, [-99, -35, -28, -21, -14, -7, 0, 7, 14, 21, 99])
+t = m.groupby('sb', observed=True).agg(n=('FP', 'size'), p2=('p2', 'mean'), p3=('p3', 'mean'), actual=('FP', 'mean'))
+t['p3_err'] = t.p3 - t.actual; print(t.round(3).to_string())
+print('\nby level of p2, the pre-matchup projection:')
+m['pb'] = pd.cut(m.p2, [0, 5, 10, 15, 20, 25, 30, 99])
+t = m.groupby('pb', observed=True).agg(n=('FP', 'size'), p2=('p2', 'mean'), actual=('FP', 'mean'), p3=('p3', 'mean')); print(t.round(2).to_string())
+print('\nopponent division for the 33+ projections:', m[m.p3 >= 33].opp_div.value_counts().to_dict(), ' share of all rows vs FCS: %.3f' % (m.opp_div != 'fbs').mean())
+q = m[m.p3 >= 33]; print('33+: mean mult %.2f, mean p2 %.1f, mean spread %.1f, pos %s' % (q['mult'].mean(), q.p2.mean(), q.spread.mean(), q.pos.value_counts().to_dict()))

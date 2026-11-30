@@ -1,0 +1,20 @@
+{
+ "season": 2026,
+ "week": 12,
+ "variant": "",
+ "note": "",
+ "published_utc": "2026-11-16T15:11:07.590599Z",
+ "rows": 4793,
+ "sha256": "94e4de646fa2bda614359af69ace8b64e985ff25acb0b88fd53aeae1e24a3cde",
+ "csv": "week12.csv",
+ "inputs": {
+  "snapshot": "through-wk11.csv",
+  "recent_window_from": "through-wk8.csv",
+  "odds_pull": "wk12_2026-11-16.json",
+  "teams_with_line": 129,
+  "params": "fits/model_v2.json",
+  "params_fit_through": 2025
+ },
+ "rebuilt_model": true,
+ "model": "v2: fits/model_v2.json, fitted on 2015-2025 only"
+}
