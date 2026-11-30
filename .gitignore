@@ -1,0 +1,21 @@
+# data pulls, model caches and outputs (rebuild with the pull scripts)
+cbb_data/
+hist/
+out*/
+*.pkl
+*.csv
+# never commit keys
+.env
+*.key
+
+# nhl: data pulls, game logs, raw history downloads and model output
+nhl/data/*
+!nhl/data/curves_fitted.json
+!nhl/data/week_cv.json
+!nhl/data/manual_ages.csv
+nhl/gamelogs/
+nhl/raw/
+nhl/out/
+nhl/rosters.json
+nhl/*.txt
+nhl/league.json

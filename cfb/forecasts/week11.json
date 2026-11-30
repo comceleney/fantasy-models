@@ -1,0 +1,24 @@
+{
+ "season": 2026,
+ "week": 11,
+ "variant": "",
+ "note": "first week on the rebuilt model; see rebuild_note",
+ "published_utc": "2026-11-09T16:36:57.715290Z",
+ "rows": 4683,
+ "sha256": "26bc5bd1be7e2cddfab4b53dd7911ed237d8869da3fb6ed6da823ff02065b430",
+ "csv": "week11.csv",
+ "inputs": {
+  "snapshot": "through-wk10.csv",
+  "odds_pull": "wk11_2026-11-09.json",
+  "odds_pulled_utc": "2026-11-09T15:56:23.478451Z",
+  "games_on_slate": 64,
+  "log_weeks": [
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ "rebuilt_model": true,
+ "rebuild_note": "Model rebuilt 2026-11-09 after the container loss. Reproduces the surviving week-10 board at r=0.88, mean absolute error 1.98 points. Volume matches almost exactly; the opponent adjustment is weaker and the per-position levels are fitted to that board rather than measured. Not identical to the model that produced weeks 2-10."
+}
