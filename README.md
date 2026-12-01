@@ -18,6 +18,24 @@ Where each result is documented and reproduced:
 - **cbb-portal:** `cbb-portal/METHOD.md`, including the out-of-sample market check.
 - **nhl:** `nhl/METHOD.md`.
 
+## Data sources
+
+No raw source data is stored in this repo. The models download it or read local exports, and only derived outputs (fitted parameters, ratings, sealed projections) are committed.
+
+| Source | Used for | Models |
+|---|---|---|
+| [CollegeFootballData.com](https://collegefootballdata.com) | Player game logs and betting lines | `cfb/` |
+| [CollegeBasketballData.com](https://collegebasketballdata.com) | Game-by-game box scores, team ratings, player seasons since 2020-21 | `cbb-fantasy/`, `cbb-portal/` |
+| [The Odds API](https://the-odds-api.com) | Point spreads and totals, converted to implied team scoring | `cfb/` |
+| [cfbfastR](https://cfbfastR.sportsdataverse.org) (SportsDataverse) | Multi-season archive of player stats, rosters, schedules and historical lines, used in research and backtests | `cfb/` |
+| [MoneyPuck.com](https://moneypuck.com) | All NHL skater, goalie and team inputs | `nhl/` |
+| [Fantrax](https://www.fantrax.com) | League player exports, used for fantasy scoring and rostered status | `cfb/`, `cbb-fantasy/` |
+| ESPN Fantasy | League roster pages for the league reporting scripts (local only) | `nhl/` |
+
+Player birthdates in `nhl/data/manual_ages.csv` come from Wikipedia, Hockey-Reference and Neutral Zone, cited row by row.
+
+Data provided by CollegeFootballData.com and CollegeBasketballData.com. NHL data from MoneyPuck.com.
+
 ## Setup
 
 Python 3.11 or later. Each model folder has its own `requirements.txt`:
