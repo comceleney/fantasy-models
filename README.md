@@ -42,4 +42,4 @@ Full sequence, data staging and the league reporting scripts in `nhl/README.md`.
 
 ## Rights
 
-© 2026 Connor McEleney. All rights reserved. This code is shared for review. No license is granted to copy, modify or redistribute it.
+© 2026 Connor McEleney. All rights reserved. This code is shared for review. No license is granted to copy, modify, or redistribute it.
