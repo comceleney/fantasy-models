@@ -21,3 +21,4 @@ nhl/*.txt
 nhl/league.json
 __pycache__/
 .pytest_cache/
+!cfb/tests/golden/*.csv
