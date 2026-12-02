@@ -2,6 +2,18 @@
 
 Projection models for college football, college basketball and NHL dynasty fantasy leagues, plus a college basketball transfer portal evaluation model. Every headline number below comes from data the model had not seen: held-out dates, held-out seasons, or forecasts sealed before kickoff.
 
+## What sets these models apart
+
+**They show their work, misses included.** Football forecasts are sealed with a SHA-256 fingerprint before kickoff, graded against actual scores afterward, and every grade stays in the repo, bad weeks too. Each model documents where it falls short: the football ranges run narrow, the best players are under-projected, and results that did not hold up statistically are labeled that way rather than left out.
+
+**Every headline number comes from data the model never saw.** Held-out games, held-out seasons, or forecasts sealed in advance. Nothing in the status table below is an in-sample fit.
+
+**They fix data problems that standard models ignore.** College box scores count sacks as quarterback runs; the football model strips them out (True Rush). Heavy favourites pull their starters, so their players are marked down (Blowout Discount). A defense's opponent predicts its fantasy score far better than its own record (the Worst Offense Rule). The portal model estimates how a player's production carries over to a new level of competition, then checks that against where players actually signed.
+
+**They cover markets the big sites underserve.** College fantasy football and basketball get far less serious modeling than the NFL, and the transfer portal model serves college staffs as well as fantasy players.
+
+The core approach, projecting from opportunity and adjusting for matchup and betting lines, is standard good practice. The edge over the simplest benchmark is real and modest, roughly 8 to 10%. The difference is in how the models are tested and how openly they report.
+
 ## Model status
 
 | Model | What it does | How it was tested | Headline result | Last updated |
