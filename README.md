@@ -10,10 +10,6 @@ Projection models for college football, college basketball and NHL dynasty fanta
 
 **They fix data problems that standard models ignore.** College box scores count sacks as quarterback runs; the football model strips them out (True Rush). Heavy favourites pull their starters, so their players are marked down (Blowout Discount). A defense's opponent predicts its fantasy score far better than its own record (the Worst Offense Rule). The portal model estimates how a player's production carries over to a new level of competition, then checks that against where players actually signed.
 
-**They cover markets the big sites underserve.** College fantasy football and basketball get far less serious modeling than the NFL, and the transfer portal model serves college staffs as well as fantasy players.
-
-The core approach, projecting from opportunity and adjusting for matchup and betting lines, is standard good practice. The edge over the simplest benchmark is real and modest, roughly 8 to 10%. The difference is in how the models are tested and how openly they report.
-
 ## Model status
 
 | Model | What it does | How it was tested | Headline result | Last updated |
@@ -82,7 +78,7 @@ Full sequence, data staging and the league reporting scripts in `nhl/README.md`.
 
 ## How these were built
 
-Designed, tested and maintained by Connor McEleney. The code was written with Claude, an AI coding assistant, under my direction: I chose the questions, the methods and the validation standards, reviewed the results, and decided what shipped.
+Designed, tested, and maintained by Connor McEleney. The code was written with Claude, an AI coding assistant, under my direction: I chose the questions, the methods and the validation standards, reviewed the results, and decided what shipped.
 
 ## Rights
 
