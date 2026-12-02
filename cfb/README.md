@@ -51,6 +51,16 @@ Then run, for week `W`:
 
 **Injuries:** these are entered by hand in `data/injuries.json` before each run. Out, doubtful, benched and missed-last-game players come off the board.
 
+## Tests
+
+    cd cfb
+    pip install -r requirements-dev.txt
+    python3 -m pytest
+
+The tests need no API keys or league exports. They run the model on a small made-up week in `tests/fixture_data.py` and compare every number with the stored output in `tests/golden/`, so any code change that moves a projection fails loudly. They also rehash every sealed forecast in `forecasts/` and check the forecast log refuses to overwrite or grade an altered file.
+
+If a change to the projections is intended, run `python3 tests/make_golden.py` to store the new output, and say in the pull request what changed and why.
+
 ## Layout
 
 - `cfbproj/`: the library.
