@@ -78,7 +78,7 @@ Full sequence, data staging and the league reporting scripts in `nhl/README.md`.
 
 ## How these were built
 
-Designed, tested, and maintained by Connor McEleney. The code was written with Claude, an AI coding assistant, under my direction: I chose the questions, the methods and the validation standards, reviewed the results, and decided what shipped.
+Designed, tested, and maintained by Connor McEleney. The code was written with Claude Code, an AI coding assistant, under my direction: I chose the questions, the methods and the validation standards, reviewed the results, and decided what shipped.
 
 ## Rights
 
