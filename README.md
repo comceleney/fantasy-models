@@ -6,7 +6,7 @@ Projection models for college football, college basketball and NHL dynasty fanta
 
 | Model | What it does | How it was tested | Headline result | Last updated |
 |---|---|---|---|---|
-| [`cfb/`](cfb/) | Weekly college fantasy football projections (non-PPR, superflex) with 80% ranges. Signature adjustments: True Rush, Usage Spike, Blowout Discount and the Worst Offense Rule ([details](cfb/README.md#what-sets-it-apart)) | Forecasts sealed with a SHA-256 hash before kickoff, then graded against actual scores | Weeks 11 to 13 (780 player-games): **9.8% lower mean squared error** than season points per game, and better at every position | Nov. 2026 |
+| [`cfb/`](cfb/) | Weekly college fantasy football projections (non-PPR, superflex) with 80% ranges. Signature adjustments: True Rush, Usage Spike, Blowout Discount and the Worst Offense Rule ([details](cfb/README.md#what-sets-it-apart)) | Forecasts sealed with a SHA-256 hash before kickoff, then graded against actual scores | Weeks 11 to 13 (780 player-games): **9.8% lower mean squared error** than season points per game, and better at every position | Dec. 2026 |
 | [`cbb-fantasy/`](cbb-fantasy/) | Game-level college basketball fantasy projections with opponent, pace, venue, blowout-minutes and availability adjustments | Walk-forward: every input fit only on games before the date being projected; graded on held-out dates | 4,990 held-out player-games: **7.6% lower average error** than season points per game (6.29 vs. 6.81); 80% ranges covered 80.1% | Nov. 2026 |
 | [`cbb-portal/`](cbb-portal/) | Rates transfer candidates and translates their production to a new level of competition | Trained only on earlier seasons, then scored on the 2024-25 and 2025-26 transfer classes | **20 to 24% lower error** on box impact than the better of two simple baselines. Of the model's top 25 low- and mid-major candidates, 64% signed with power-conference programs | Nov. 2026 |
 | [`nhl/`](nhl/) | Dynasty value rankings for skaters and goalies under several scoring formats | Every blend weight fit leave-one-out against later games or seasons | Calibration constants and their validation in `nhl/METHOD.md`. League-level checks rest on 10 teams, so they are reported with that caveat | Nov. 2026 |
@@ -38,11 +38,21 @@ Data provided by CollegeFootballData.com and CollegeBasketballData.com. NHL data
 
 ## Setup
 
-Python 3.11 or later. Each model folder has its own `requirements.txt`:
+Python 3.11 or later; the football model's versions are pinned and tested on Python 3.13. Each model folder has its own `requirements.txt`:
 
     pip install -r cfb/requirements.txt
 
 API keys are never stored in this repo. The football model reads `CFBD_API_KEY` and `ODDS_API_KEY`, and the basketball models read `CBBD_KEY`, all from environment variables. League exports from Fantrax and ESPN are not included. Each model's README says where they go.
+
+## Tests
+
+The football model has 21 automated tests that need no API keys or league data:
+
+    cd cfb
+    pip install -r requirements-dev.txt
+    python3 -m pytest
+
+They run the model on a small made-up week and compare every number with stored output, so a change that moves any projection fails. They also rehash every sealed forecast. Details in `cfb/README.md`. The other three models do not have tests yet.
 
 ## Weekly CBB fantasy run
 
