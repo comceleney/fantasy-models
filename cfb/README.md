@@ -7,6 +7,18 @@ The model projects a player from his opportunity (carries, targets and pass atte
 - `AUDIT.md` describes the current model (v2) and its validation: the full audit, the week 11 to 13 grades, and the changes made each week.
 - `METHODOLOGY.md` describes v1, the original model. v2 replaced it in November 2026, and the file is kept only for the record.
 
+## What sets it apart
+
+Four adjustments that standard projections don't make, each measured before it went in.
+
+**True Rush.** College box scores charge a sack to the quarterback as a rushing attempt with negative yards, so pressured quarterbacks look like bad runners and scramblers get buried. True Rush strips sacks out of carries and adds back 6.5 yards per sack. Raw yards per carry falls from 5.25 to 1.65 between the least- and most-sacked quarterbacks; True Rush holds steady at 6.15 to 5.52. (`METHODOLOGY.md`, section 1; `cfbproj/data.py`)
+
+**Usage Spike.** When a player's workload over his last three games runs at least 1.4 times his season rate (at least 10 weighted opportunities, four or more games played), the model projects from the recent workload instead of the season average. On 2015 to 2025 seasons held out, it cut the bias on flagged players from -2.17 points to +0.25. The error interval still crosses zero, so it stays on probation. In week 12, flagged players with projections over 8 points were projected for 12.0 and scored 14.7. (`AUDIT.md`, 16 November)
+
+**Blowout Discount.** A higher betting total raises a team's projections, but only up to 25% above the team's usual scoring. Beyond that, the slope turns negative (0.65 up to that point, -0.22 past it), because heavy favourites pull their starters. (`AUDIT.md`, section 1)
+
+**Worst Offense Rule.** Defensive fantasy scoring is almost all matchup. A defense's own season average predicts its next score at r = 0.065, while its opponent's offensive rank predicts it at r = 0.370. The streaming board picks the defense facing the worst offense and ignores reputation. (`METHODOLOGY.md`, Defense and kicker; `fit_streaming.py`)
+
 ## Keys
 
 API keys are never stored in this repo. Scripts read them from environment variables:
