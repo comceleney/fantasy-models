@@ -80,6 +80,10 @@ They run the model on a small made-up week and compare every number with stored 
 
 Full sequence, data staging and the league reporting scripts in `nhl/README.md`. The football weekly run is in `cfb/README.md`.
 
+## How these were built
+
+Designed, tested and maintained by Connor McEleney. The code was written with Claude, an AI coding assistant, under my direction: I chose the questions, the methods and the validation standards, reviewed the results, and decided what shipped.
+
 ## Rights
 
 © 2026 Connor McEleney. All rights reserved. This code is shared for review. No license is granted to copy, modify, or redistribute it.
