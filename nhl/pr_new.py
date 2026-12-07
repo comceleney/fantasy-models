@@ -50,12 +50,33 @@ pool['owner'] = pool.index.map(lambda i: owner.get(i))
 print(f'matched {len(owner)} of {sum(len(v) for v in R.values())} rostered players; '
       f'{len(unmatched)} have no 2026-27 NHL games')
 
+# Lineups are filled on the HOST SITE's position eligibility, not on the
+# model's. The model carries MoneyPuck's single `position` per player; ESPN
+# grants multi-position eligibility to about 15% of rostered players and
+# disagrees with MoneyPuck outright on about 10%. Built on MoneyPuck alone the
+# builder invents holes that do not exist (a roster whose third left wing is a
+# MoneyPuck centre reads a man short, and then any warm body at that position
+# scores several category wins for filling nothing) and misses legal placements
+# that do. scripts/elig.py writes this map; without it we fall back and say so.
+_MAP = {'C': 'C', 'LW': 'L', 'RW': 'R', 'D': 'D', 'G': 'G'}
+ELIG = {p: {_MAP[x] for x in es if x in _MAP}
+        for _t, _pl in ROS.get('E', {}).items() for p, es in _pl.items()}
+if not ELIG:
+    print('  NOTE: no host-site eligibility in rosters.json; falling back to '
+          'MoneyPuck positions, which invents lineup holes. Run '
+          'scripts/elig.py on the roster page first.')
+
+def _eligible(name, mp_pos, pos):
+    e = ELIG.get(name)
+    return (pos in e) if e is not None else (pos in str(mp_pos))
+
 def lineup(d):
     """Greedy best legal lineup: fill the tight positions first, then UTIL."""
     sk = d[d.kind == 'S'].sort_values('value', ascending=False)
     used, rows = set(), []
     for pos, k in [('C',3),('L',3),('R',3),('D',6)]:
-        cand = sk[sk.pos.astype(str).str.contains(pos, na=False) & ~sk.index.isin(used)]
+        ok = sk.apply(lambda r: _eligible(r['name'], r['pos'], pos), axis=1)
+        cand = sk[ok & ~sk.index.isin(used)]
         take = cand.head(k)
         used |= set(take.index); rows.append(take)
     rest = sk[~sk.index.isin(used)].head(SLOTS['UTIL'])

@@ -36,18 +36,26 @@ Current-season files from MoneyPuck go in `data/` (`skaters.csv`, `goalies.csv`,
 logs go in `gamelogs/`.
 
     cd nhl
-    python3 -I scripts/hist.py  raw/      # history pickles, run this first
-    python3 -I scripts/hist2.py raw/      # adds situation splits, overwrites skaters_history.pkl
+    python3 -I scripts/hist_refresh.py    # replace this season's rows in the pickles
     python3 -I scripts/aux.py             # gar.csv and external_ages.csv
     python3 -I dynasty_model.py           # writes out/dynasty_*.csv and the projection pickles
     python3 -I make_xlsx.py               # out/NHL-Dynasty-Model-Rankings.xlsx
 
+`hist_refresh.py` is the weekly path: it rebuilds only the current season's rows in the
+history pickles from the files in `data/`, which is all that changes. The full rebuild
+from the MoneyPuck bulk archives is a one-time job:
+
+    python3 -I scripts/hist.py  raw/      # history pickles, run this first
+    python3 -I scripts/hist2.py raw/      # adds situation splits, overwrites skaters_history.pkl
+
 `hist2.py` must run after `hist.py`, because both write `skaters_history.pkl` and only
-the second one carries the 5on5/5on4/4on5 splits.
+the second one carries the 5on5/5on4/4on5 splits. Re-run the pair only when the archive
+itself changes.
 
 ## League reporting
 
     python3 -I scripts/parse2.py rosters.txt   # ESPN "League Rosters" page, pasted to a file
+    python3 -I scripts/elig.py   rosters.txt   # position eligibility from the same paste
     python3 -I scripts/cv.py                   # measured per-category week-to-week CVs
     python3 -I pr_new.py                       # team ranking -> NEWPR.pkl
     python3 -I sim.py                          # out/Playoff-Odds.csv
@@ -55,6 +63,7 @@ the second one carries the 5on5/5on4/4on5 splits.
     python3 -I scripts/roster_eval.py          # one team, player by player
     python3 -I scripts/pctl.py                 # positional percentiles
     python3 -I scripts/fa2.py                  # best unrostered players, skaters and goalies
+    python3 -I scripts/marginal_add.py --healthy   # what one add is actually worth, in category wins
     python3 -I scripts/fa_now.py               # free-agent goalies by current workload
     python3 -I scripts/upd.py                  # standings-to-model diff
     python3 -I scripts/day.py                  # single-day box score against projection
