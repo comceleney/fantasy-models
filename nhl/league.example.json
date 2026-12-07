@@ -41,5 +41,13 @@
    0,
    0
   ]
+ },
+ "exposure": {
+  "Team A": 1.0
+ },
+ "injured": {
+  "Team A": [
+   "Player On IR"
+  ]
  }
 }

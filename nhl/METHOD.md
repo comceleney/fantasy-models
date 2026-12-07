@@ -100,6 +100,30 @@ regression signal, which is a different job from being a projection input.
 Joins are on `playerId` only, never on name. The model strips diacritics, so a name join
 silently drops Brandsegg-Nygård and everyone like him. That bug has been found twice.
 
+## Position eligibility
+
+Two different things are called a player's position and the model needs both.
+
+MoneyPuck carries one `position` per player, which is where he mostly lines up. The host
+site carries *eligibility*, which is every slot it will let a manager put him in, and it
+is frequently broader. Measured across 325 rostered players carrying both: the site
+grants multi-position eligibility to **15.1 percent** of them, which MoneyPuck cannot
+express at all, and for **10.5 percent** the site's eligibility does not include
+MoneyPuck's position at all.
+
+Value and projections use MoneyPuck's position, which is right, because what matters
+there is how a player is deployed. Lineup construction must use the site's eligibility,
+because that is the constraint a manager actually faces. Getting this backwards has a
+specific and nasty failure mode: a roster whose third left wing is a MoneyPuck centre
+reads one man short at left wing, the lineup builder leaves that slot empty, and then
+*every* free agent at that position appears to add several category wins for filling a
+hole that does not exist. On this league that artifact was worth a spurious +3.3 category
+wins of 99, roughly four times the largest real skater upgrade available.
+
+`scripts/elig.py` reads eligibility off the same roster page `parse2.py` already parses
+and stores it in `rosters.json["E"]`. `pr_new.py` and `scripts/marginal_add.py` use it
+when present and fall back to MoneyPuck positions with a printed warning when it is not.
+
 ## Exposure
 
 The largest unmodelled term is not talent, it is games actually played. Measured as the
